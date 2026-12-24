@@ -10,11 +10,11 @@ module.exports = {
   'index.html': {
     uz: {
       title: 'Poligrafiya Toshkentda — vizitka, banner, paket chop etish | West Print',
-      desc: "West Print — Toshkentdagi poligrafiya va reklama agentligi: vizitka, flayer, buklet, banner, logotipli paket, yorliq va tashqi reklama. Dizayndan tayyor mahsulotgacha. +998 95 980 30 37"
+      desc: "West Print — Toshkentdagi poligrafiya va reklama agentligi: vizitka, flayer, buklet, banner, logotipli paket, yorliq va tashqi reklama. Dizayndan tayyor mahsulotgacha."
     },
     ru: {
       title: 'Полиграфия в Ташкенте — визитки, баннеры, пакеты с логотипом | West Print',
-      desc: 'West Print — полиграфия и рекламное агентство в Ташкенте: визитки, флаеры, буклеты, баннеры, пакеты с логотипом, этикетки и наружная реклама. От дизайна до готового тиража. +998 95 980 30 37'
+      desc: 'West Print — полиграфия и рекламное агентство в Ташкенте: визитки, флаеры, буклеты, баннеры, пакеты с логотипом, этикетки и наружная реклама. От дизайна до готового тиража.'
     }
   },
   'services.html': {
@@ -50,11 +50,11 @@ module.exports = {
   'contact.html': {
     uz: {
       title: "Bog'lanish — West Print, Toshkent, Muqimiy ko'chasi 100",
-      desc: "West Print bilan bog'lanish: +998 95 980 30 37, Telegram @wpmaxuz. Toshkent, Muqimiy ko'chasi 100-uy. Ish vaqti 09:00—19:00."
+      desc: "West Print bilan bog'lanish: Telegram @wpmaxuz. Toshkent, Muqimiy ko'chasi 100-uy. Ish vaqti 09:00—19:00."
     },
     ru: {
       title: 'Контакты — West Print, Ташкент, ул. Мукими 100',
-      desc: 'Связаться с West Print: +998 95 980 30 37, Telegram @wpmaxuz. Ташкент, ул. Мукими, 100. Время работы 09:00—19:00.'
+      desc: 'Связаться с West Print: Telegram @wpmaxuz. Ташкент, ул. Мукими, 100. Время работы 09:00—19:00.'
     }
   },
   'gallery.html': {

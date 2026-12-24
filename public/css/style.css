@@ -169,21 +169,6 @@ button { font-family: inherit; }
 .nav-order { display: none; }
 
 .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.header-phone {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 46px;
-  padding: 0 16px;
-  border-radius: 16px;
-  background: var(--color-soft);
-  font-size: 0.875rem;
-  font-weight: 700;
-  white-space: nowrap;
-  transition: background 0.2s, color 0.2s;
-}
-.header-phone:hover { background: var(--color-tint); color: var(--color-tint-ink); }
-.header-phone svg { display: block; width: 16px; height: 16px; }
 .header-order { height: 46px; padding: 0 20px; font-size: 0.875rem; white-space: nowrap; }
 
 /* Settings: the last nav item opens a small panel with theme and language. */
@@ -247,7 +232,6 @@ button { font-family: inherit; }
 /* Phones swap the language pill for one flag-shaped button. */
 .lang-flag { display: none; }
 
-@media (max-width: 1200px) { .header-phone { display: none; } }
 @media (max-width: 980px) {
   .header-order { display: none; }
   .bottom-nav-item { padding: 0 12px; }
@@ -758,7 +742,6 @@ a.b-price:hover { transform: translateY(-3px); }
   transition: opacity 0.2s;
 }
 .b-cta-btn:hover { opacity: 0.9; }
-.b-cta-btn-light { background: #fff; color: #111827; }
 .b-cta-btn-ghost { padding: 14px 21px; border: 1px solid rgba(255, 255, 255, 0.28); }
 .b-cta-btn-accent { background: var(--color-primary); color: #fff; }
 
@@ -1056,8 +1039,6 @@ body.modal-open { overflow: hidden; }
 .product-modal-logo[hidden] { display: none; }
 .product-modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 8px 0; }
 .product-modal-actions .btn { flex: 1 1 140px; height: 56px; padding: 0 14px; border-radius: 18px; text-align: center; white-space: nowrap; }
-.product-modal-call { order: -1; background: var(--color-soft); color: var(--color-text); }
-.product-modal-call:hover { background: var(--color-tint); color: var(--color-tint-ink); }
 
 /* Portfolio images open full size on click. */
 #portfolioGrid img { cursor: zoom-in; }
@@ -1185,10 +1166,6 @@ body.modal-open { overflow: hidden; }
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 a.contact-card:hover, a.contact-card:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow); }
-/* Phone card holds two numbers, each its own tel: link. */
-.contact-phones a { display: block; padding: 2px 0; transition: color 0.2s; }
-.contact-phones a + a { margin-top: 4px; }
-.contact-phones a:hover, .contact-phones a:focus-visible { color: var(--color-tint-ink); }
 .contact-icon {
   display: flex;
   align-items: center;
@@ -1536,7 +1513,6 @@ body.modal-open .tg-fab { display: none; }
 .land-price strong { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
 .land-price span { font-size: 0.85rem; color: var(--color-text-muted); }
 .land-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.land-call { background: var(--color-soft); color: var(--color-text); }
 .land h2 { margin: 0 0 16px; font-size: 1.5rem; letter-spacing: -0.02em; text-align: left; }
 .land-kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .land-kinds li, .land-steps li { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: var(--radius); background: var(--color-soft); }

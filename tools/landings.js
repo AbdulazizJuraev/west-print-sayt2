@@ -14,7 +14,7 @@ module.exports = [
     price: { value: 500, unit: 'piece', qty: 5000 },
     uz: {
       title: "Vizitka chop etish Toshkentda — 500 so'mdan | West Print",
-      desc: "Vizitka tayyorlash Toshkentda: oddiy, laminatsiyali, barxat, plastik, shaffof va NFC vizitkalar. 5 000 dona tirajda 500 so'mdan. Dizayn yordami. +998 95 980 30 37",
+      desc: "Vizitka tayyorlash Toshkentda: oddiy, laminatsiyali, barxat, plastik, shaffof va NFC vizitkalar. 5 000 dona tirajda 500 so'mdan. Dizayn yordami.",
       crumb: 'Vizitka',
       h1: 'Vizitka chop etish Toshkentda',
       lead: "Kompaniya va shaxsiy vizitkalar — maketdan tayyor mahsulotgacha. Tayyor maketingizni yuboring yoki dizaynni biz bilan birga tayyorlang.",
@@ -32,7 +32,7 @@ module.exports = [
     },
     ru: {
       title: 'Печать визиток в Ташкенте — от 500 сум | West Print',
-      desc: 'Изготовление визиток в Ташкенте: обычные, ламинированные, бархатные, пластиковые, прозрачные и NFC-визитки. От 500 сум при тираже 5 000 шт. Помощь с дизайном. +998 95 980 30 37',
+      desc: 'Изготовление визиток в Ташкенте: обычные, ламинированные, бархатные, пластиковые, прозрачные и NFC-визитки. От 500 сум при тираже 5 000 шт. Помощь с дизайном.',
       crumb: 'Визитки',
       h1: 'Печать визиток в Ташкенте',
       lead: 'Корпоративные и личные визитки — от макета до готового тиража. Пришлите готовый макет или подготовим дизайн вместе.',
@@ -55,7 +55,7 @@ module.exports = [
     price: { value: 800000, unit: 'run', qty: 3000 },
     uz: {
       title: "Flayer chop etish Toshkentda — 3 000 dona 800 000 so'm | West Print",
-      desc: "Flayer va listovka tayyorlash Toshkentda: aksiya, menyu va reklama uchun. 3 000 dona tiraj — 800 000 so'm. Dizayn yordami. +998 95 980 30 37",
+      desc: "Flayer va listovka tayyorlash Toshkentda: aksiya, menyu va reklama uchun. 3 000 dona tiraj — 800 000 so'm. Dizayn yordami.",
       crumb: 'Flayer',
       h1: 'Flayer chop etish Toshkentda',
       lead: "Aksiya, menyu, tadbir va reklama uchun flayer va listovkalar — kichik va katta tirajlarda.",
@@ -71,7 +71,7 @@ module.exports = [
     },
     ru: {
       title: 'Печать флаеров в Ташкенте — 3 000 шт за 800 000 сум | West Print',
-      desc: 'Изготовление флаеров и листовок в Ташкенте: для акций, меню и рекламы. Тираж 3 000 шт — 800 000 сум. Помощь с дизайном. +998 95 980 30 37',
+      desc: 'Изготовление флаеров и листовок в Ташкенте: для акций, меню и рекламы. Тираж 3 000 шт — 800 000 сум. Помощь с дизайном.',
       crumb: 'Флаеры',
       h1: 'Печать флаеров в Ташкенте',
       lead: 'Флаеры и листовки для акций, меню, мероприятий и рекламы — малыми и большими тиражами.',
@@ -92,7 +92,7 @@ module.exports = [
     price: { value: 1800000, unit: 'run', qty: 3000 },
     uz: {
       title: "Buklet chop etish Toshkentda — 3 000 dona 1 800 000 so'm | West Print",
-      desc: "Buklet va yevrobuklet tayyorlash Toshkentda: kompaniya, xizmat va mahsulotlar haqida. 3 000 dona tiraj — 1 800 000 so'm. +998 95 980 30 37",
+      desc: "Buklet va yevrobuklet tayyorlash Toshkentda: kompaniya, xizmat va mahsulotlar haqida. 3 000 dona tiraj — 1 800 000 so'm.",
       crumb: 'Buklet',
       h1: 'Buklet chop etish Toshkentda',
       lead: "Kompaniyangiz, xizmat va mahsulotlaringiz haqida buklet va yevrobukletlar — dizayndan tayyor tirajgacha.",
@@ -107,7 +107,7 @@ module.exports = [
     },
     ru: {
       title: 'Печать буклетов в Ташкенте — 3 000 шт за 1 800 000 сум | West Print',
-      desc: 'Изготовление буклетов и евробуклетов в Ташкенте: о компании, услугах и продукции. Тираж 3 000 шт — 1 800 000 сум. +998 95 980 30 37',
+      desc: 'Изготовление буклетов и евробуклетов в Ташкенте: о компании, услугах и продукции. Тираж 3 000 шт — 1 800 000 сум.',
       crumb: 'Буклеты',
       h1: 'Печать буклетов в Ташкенте',
       lead: 'Буклеты и евробуклеты о вашей компании, услугах и продукции — от дизайна до готового тиража.',
@@ -127,7 +127,7 @@ module.exports = [
     price: { value: 9000, unit: 'piece', qty: 500 },
     uz: {
       title: "Logotipli qog'oz paket Toshkentda — 9 000 so'mdan | West Print",
-      desc: "Logotipli qog'oz va kraft paketlar tayyorlash Toshkentda: A5, A4 va boshqa o'lchamlar. 500 dona — 9 000 so'mdan (4 500 000 so'm). +998 95 980 30 37",
+      desc: "Logotipli qog'oz va kraft paketlar tayyorlash Toshkentda: A5, A4 va boshqa o'lchamlar. 500 dona — 9 000 so'mdan (4 500 000 so'm).",
       crumb: "Qog'oz paket",
       h1: "Logotipli qog'oz paket Toshkentda",
       lead: "Do'kon, butik, kafe va kompaniyalar uchun brendli paketlar — logotipingiz bilan, siz tanlagan o'lchamda.",
@@ -143,7 +143,7 @@ module.exports = [
     },
     ru: {
       title: 'Бумажные пакеты с логотипом в Ташкенте — от 9 000 сум | West Print',
-      desc: 'Изготовление бумажных и крафт-пакетов с логотипом в Ташкенте: A5, A4 и другие размеры. 500 шт — от 9 000 сум (4 500 000 сум). +998 95 980 30 37',
+      desc: 'Изготовление бумажных и крафт-пакетов с логотипом в Ташкенте: A5, A4 и другие размеры. 500 шт — от 9 000 сум (4 500 000 сум).',
       crumb: 'Бумажные пакеты',
       h1: 'Бумажные пакеты с логотипом в Ташкенте',
       lead: 'Брендированные пакеты для магазинов, бутиков, кафе и компаний — с вашим логотипом и в нужном размере.',
@@ -167,14 +167,14 @@ module.exports.common = {
     order: "Telegram'da buyurtma berish",
     stepsTitle: 'Buyurtma qanday bajariladi',
     steps: [
-      ['Murojaat', "Telegram yoki telefon orqali yozasiz: mahsulot, miqdor va muddat."],
+      ['Murojaat', "Telegram orqali yozasiz: mahsulot, miqdor va muddat."],
       ['Narx va maket', "Narx va muddatni aytamiz, maketni tayyorlaymiz yoki sizniki bilan ishlaymiz."],
       ['Bosma', 'Maketni tasdiqlaganingizdan keyin chop etamiz.'],
       ['Topshirish', "O'zingiz olib ketasiz yoki kelishilgan holda yetkazib beramiz."]
     ],
     faqTitle: 'Savollar va javoblar',
     faq: [
-      ['Qanday buyurtma berish mumkin?', "Telefon yoki Telegram orqali biz bilan bog'laning — kerakli mahsulot va miqdorni ayting, biz narx va muddatni aytamiz."],
+      ['Qanday buyurtma berish mumkin?', "Telegram orqali biz bilan bog'laning — kerakli mahsulot va miqdorni ayting, biz narx va muddatni aytamiz."],
       ['Buyurtma qancha muddatda tayyor bo\'ladi?', "Muddat mahsulot turi va miqdoriga bog'liq — aniq muddatni operatorimiz buyurtmani tasdiqlashda aytadi."],
       ['Yetkazib berish xizmati bormi?', "Ha, kelishilgan holda yetkazib berish yoki o'zingiz olib ketishingiz mumkin."],
       ['Dizaynda yordam berasizlarmi?', "Ha, savolingiz bo'lsa operatorimiz bilan bog'laning — namunalar va dizayn bo'yicha maslahat beramiz."]
@@ -196,7 +196,7 @@ module.exports.common = {
     ],
     faqTitle: 'Вопросы и ответы',
     faq: [
-      ['Как оформить заказ?', 'Свяжитесь с нами по телефону или в Telegram — назовите продукцию и количество, мы сообщим цену и сроки.'],
+      ['Как оформить заказ?', 'Свяжитесь с нами в Telegram — назовите продукцию и количество, мы сообщим цену и сроки.'],
       ['Сколько времени занимает заказ?', 'Срок зависит от типа и количества продукции — точный срок озвучит оператор при подтверждении заказа.'],
       ['Есть ли доставка?', 'Да, по договорённости — доставим заказ или вы можете забрать его сами.'],
       ['Помогаете с дизайном?', 'Да, свяжитесь с оператором — предоставим образцы и поможем с дизайном.']

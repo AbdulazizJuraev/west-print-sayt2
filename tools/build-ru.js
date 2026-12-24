@@ -102,7 +102,7 @@ const faqSchema = (pairs) => ({
   mainEntity: pairs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
 });
 const BUSINESS = {
-  '@type': 'LocalBusiness', name: 'West Print', url: SITE, telephone: '+998959803037',
+  '@type': 'LocalBusiness', name: 'West Print', url: SITE,
   address: { '@type': 'PostalAddress', streetAddress: "Muqimiy ko'chasi, 100", addressLocality: 'Toshkent', addressCountry: 'UZ' }
 };
 function serviceSchema(l, lang) {
@@ -147,7 +147,6 @@ function landingMain(l, lang) {
           </div>
           <div class="land-actions">
             <a class="btn btn-primary" href="https://t.me/wpmaxuz" target="_blank" rel="noopener">${esc(c.order)}</a>
-            <a class="btn land-call" href="tel:+998959803037">+998 95 980 30 37</a>
           </div>
         </div>
         <img class="land-hero-img" src="${l.image}" alt="${escAttr(t.h1)}" width="600" height="450">
