@@ -34,6 +34,8 @@ const I18N = (() => {
   return ctx.I18N;
 })();
 
+// Windows'da fayllar CRLF bilan keladi — quyidagi qoliplar LF kutadi.
+const read = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escAttr = (s) => esc(s).replace(/"/g, '&quot;');
 const pageUrl = (page, lang) => SITE + (lang === 'ru' ? 'ru/' : '') + (page === 'index.html' ? '' : page);
@@ -87,7 +89,7 @@ function withFooterLinks(html) {
     .replace('<footer class="site-footer">\n  <div class="container">\n',
       `<footer class="site-footer">\n  <div class="container">\n    <nav class="footer-links" aria-label="West Print">\n${links}\n    </nav>\n`);
 }
-const FOOTER_KEYS = ['price_card', 'price_flyer', 'price_booklet', 'price_bag'];
+const FOOTER_KEYS = ['price_card', 'price_flyer', 'price_booklet', 'price_bag', 'nav_banner', 'nav_label', 'nav_catalog', 'nav_outdoor', 'nav_gifts', 'nav_calendar'];
 
 // Google/Yandex uchun tuzilgan ma'lumot (JSON-LD). data-schema bilan belgilanadi,
 // qayta yig'ilganda eskisi olib tashlanadi.
@@ -111,11 +113,11 @@ function serviceSchema(l, lang) {
     '@context': 'https://schema.org', '@type': 'Service',
     name: t.h1, serviceType: t.crumb, description: t.desc, url: pageUrl(l.slug, lang),
     image: SITE + l.image, provider: BUSINESS, areaServed: { '@type': 'City', name: lang === 'ru' ? 'Ташкент' : 'Toshkent' },
-    offers: {
+    ...(l.price && { offers: {
       '@type': 'Offer', price: l.price.value, priceCurrency: 'UZS',
       eligibleQuantity: { '@type': 'QuantitativeValue', value: l.price.qty, unitText: lang === 'ru' ? 'шт' : 'dona' },
       description: t.priceText + ' — ' + t.priceNote.replace(/ /g, ' ')
-    }
+    } })
   };
 }
 function breadcrumbSchema(l, lang) {
@@ -189,7 +191,7 @@ ${others}
 fs.mkdirSync(path.join(PUBLIC, 'ru'), { recursive: true });
 for (const page of Object.keys(META)) {
   const file = path.join(PUBLIC, page);
-  let uz = withRedirect(setHead(withFooterLinks(fs.readFileSync(file, 'utf8')), page, 'uz'));
+  let uz = withRedirect(setHead(withFooterLinks(read(file)), page, 'uz'));
   if (page === 'contact.html') uz = withSchema(uz, faqSchema(faqPairs('uz')));
   fs.writeFileSync(file, uz);
   let ru = setHead(toRussian(uz), page, 'ru');
@@ -199,7 +201,7 @@ for (const page of Object.keys(META)) {
 
 // Mahsulot sahifalari (tools/landings.js): Xizmatlar sahifasining menyusi va
 // futeri bilan, <main> o'rniga mahsulot matni.
-const shell = fs.readFileSync(path.join(PUBLIC, 'services.html'), 'utf8');
+const shell = read(path.join(PUBLIC, 'services.html'));
 for (const l of LANDINGS) {
   META[l.slug] = { uz: l.uz, ru: l.ru };
   const build = (lang) => withSchema(
