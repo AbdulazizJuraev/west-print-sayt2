@@ -22,6 +22,7 @@ const SITE = 'https://westprint.uz/';
 const PUBLIC = path.join(__dirname, '..', 'public');
 const META = require('./seo-meta');
 const LANDINGS = require('./landings');
+const PRODUCTS = require('./products');
 
 const I18N = (() => {
   const src = fs.readFileSync(path.join(PUBLIC, 'js', 'i18n.js'), 'utf8');
@@ -209,6 +210,122 @@ for (const l of LANDINGS) {
     [serviceSchema(l, lang), breadcrumbSchema(l, lang), faqSchema(LANDINGS.common[lang].faq)]);
   fs.writeFileSync(path.join(PUBLIC, l.slug), setHead(build('uz'), l.slug, 'uz'));
   fs.writeFileSync(path.join(PUBLIC, 'ru', l.slug), setHead(toRussian(build('ru')), l.slug, 'ru'));
+}
+
+// Har bir mahsulot sahifasi: m-<nom>.html. Ro'yxat — js/services-list.js,
+// matnlar — js/services-info.js va tools/products.js.
+const DATA = (() => {
+  const ctx = {};
+  vm.runInNewContext(read(path.join(PUBLIC, 'js', 'services-list.js')) + read(path.join(PUBLIC, 'js', 'services-info.js')) +
+    ';this.G = SERVICE_GROUPS; this.I = SERVICE_INFO;', ctx);
+  return ctx;
+})();
+// Bu mahsulotlarning sahifasi allaqachon tools/landings.js da bor.
+const HAS_PAGE = {
+  vizitka: 'vizitka.html', flayer: 'flayer.html', buklet: 'buklet.html', 'qogoz-paket': 'qogoz-paket.html',
+  banner: 'banner.html', katalog: 'katalog.html', 'yorliq-etiketka': 'yorliq.html'
+};
+const hrefOf = (img) => HAS_PAGE[img] || (PRODUCTS[img] ? 'm-' + img + '.html' : null);
+const nameOf = (item, lang) => item[lang === 'ru' ? 1 : 0];
+
+function productMain(group, item, lang) {
+  const c = LANDINGS.common[lang];
+  const ru = lang === 'ru';
+  const [, , en, img] = item;
+  const name = nameOf(item, lang);
+  const [useUz, askUz, useRu, askRu] = PRODUCTS[img];
+  const lead = DATA.I[en][ru ? 1 : 0];
+  const i = group.items.indexOf(item);
+  const related = [1, 2, 3, 4, 5, 6].map((n) => group.items[(i + n) % group.items.length])
+    .filter((o) => o !== item && hrefOf(o[3]))
+    .map((o) => `          <a class="b-pill" href="${hrefOf(o[3])}">${esc(nameOf(o, lang))}</a>`).join('\n');
+  return `<main>
+  <section class="services">
+    <div class="container svc-page land">
+      <nav class="land-crumbs" aria-label="breadcrumb"><a href="index.html">${esc(c.home)}</a> / <a href="services.html">${esc(c.services)}</a> / <span>${esc(name)}</span></nav>
+
+      <div class="b-card land-hero">
+        <div class="land-hero-text">
+          <h1 class="svc-title">${esc(name)}</h1>
+          <p class="svc-sub">${esc(lead)}</p>
+          <div class="land-price">
+            <strong>${ru ? 'Цена по запросу' : "Narxi — so'rov bo'yicha"}</strong>
+            <span>${ru ? 'зависит от размера, материала и тиража' : "o'lcham, material va tirajga qarab hisoblanadi"}</span>
+          </div>
+          <div class="land-actions">
+            <a class="btn btn-primary" href="https://t.me/wpmaxuz" target="_blank" rel="noopener">${esc(c.order)}</a>
+          </div>
+        </div>
+        <img class="land-hero-img" src="images/products/${img}.webp" alt="${escAttr(name)}" width="600" height="450">
+      </div>
+
+      <div class="land-row">
+        <div class="b-card">
+          <h2>${ru ? 'Где пригодится' : 'Qayerda asqatadi'}</h2>
+          <p>${esc(ru ? useRu : useUz)}</p>
+        </div>
+        <div class="b-card">
+          <h2>${ru ? 'Что указать в заказе' : 'Buyurtmada nimani ayting'}</h2>
+          <p>${esc(ru ? askRu : askUz)}</p>
+          <p class="land-note">${esc(c.note)}</p>
+        </div>
+      </div>
+
+      <div class="b-card">
+        <h2>${esc(group[lang])}</h2>
+        <div class="land-more">
+${related}
+          <a class="b-pill" href="services.html">${esc(c.allServices)}</a>
+        </div>
+        <p class="land-note">${esc(c.address)}</p>
+      </div>
+    </div>
+  </section>
+</main>`;
+}
+
+for (const group of DATA.G) {
+  for (const item of group.items) {
+    const [, , en, img] = item;
+    if (HAS_PAGE[img] || !PRODUCTS[img]) continue;
+    const slug = 'm-' + img + '.html';
+    const meta = (lang) => {
+      const ru = lang === 'ru';
+      return {
+        title: `${nameOf(item, lang)} ${ru ? 'в Ташкенте' : 'Toshkentda'} | West Print`,
+        desc: DATA.I[en][ru ? 1 : 0]
+      };
+    };
+    META[slug] = { uz: meta('uz'), ru: meta('ru') };
+    const build = (lang) => withSchema(
+      shell.replace(/<main>[\s\S]*<\/main>/, () => productMain(group, item, lang)),
+      [{
+        '@context': 'https://schema.org', '@type': 'Service',
+        name: nameOf(item, lang), description: META[slug][lang].desc, url: pageUrl(slug, lang),
+        image: SITE + 'images/products/' + img + '.webp', provider: BUSINESS
+      }, {
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [[LANDINGS.common[lang].home, pageUrl('index.html', lang)], [LANDINGS.common[lang].services, pageUrl('services.html', lang)], [nameOf(item, lang), pageUrl(slug, lang)]]
+          .map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url }))
+      }]);
+    fs.writeFileSync(path.join(PUBLIC, slug), setHead(build('uz'), slug, 'uz'));
+    fs.writeFileSync(path.join(PUBLIC, 'ru', slug), setHead(toRussian(build('ru')), slug, 'ru'));
+  }
+}
+
+// Xizmatlar sahifasi ostidagi oddiy havolalar ro'yxati: qidiruv robotlari
+// mahsulot sahifalarini shu orqali topadi (yuqoridagi plitkalarni JavaScript chizadi).
+for (const lang of ['uz', 'ru']) {
+  const file = path.join(PUBLIC, lang === 'ru' ? 'ru' : '', 'services.html');
+  const groups = DATA.G.map((g) =>
+    `      <h3>${esc(g[lang])}</h3>\n      <div class="land-more">\n` +
+    g.items.filter((it) => hrefOf(it[3]))
+      .map((it) => `        <a class="b-pill" href="${hrefOf(it[3])}">${esc(nameOf(it, lang))}</a>`).join('\n') +
+    '\n      </div>').join('\n');
+  const block = `<!-- all-products -->\n    <div class="container svc-page land">\n    <div class="b-card">\n      <h2>${lang === 'ru' ? 'Вся продукция' : 'Barcha mahsulotlar'}</h2>\n${groups}\n    </div>\n    </div>\n<!-- /all-products -->\n`;
+  const html = read(file).replace(/<!-- all-products -->[\s\S]*?<!-- \/all-products -->\n/, '')
+    .replace('</main>', () => block + '</main>');
+  fs.writeFileSync(file, html);
 }
 
 const urls = Object.keys(META).filter((p) => !META[p].noindex).flatMap((page) => ['uz', 'ru'].map((lang) =>

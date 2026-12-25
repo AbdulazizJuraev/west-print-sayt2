@@ -5,3 +5,5 @@ node_modules/
 .claude/
 West Print narxlar.pdf
 public/ru/
+# build paytida yasaladigan mahsulot sahifalari
+public/m-*.html
